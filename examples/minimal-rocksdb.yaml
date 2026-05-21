@@ -1,0 +1,9 @@
+# Default single-node install with local RocksDB.
+replicaCount: 1
+persistence:
+  enabled: true
+  size: 20Gi
+recoveryAdmin:
+  enabled: true
+  username: admin
+  password: "change-me-before-install"

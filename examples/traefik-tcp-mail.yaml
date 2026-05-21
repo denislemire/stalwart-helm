@@ -1,0 +1,50 @@
+# Traefik HTTP ingress + TCP mail routes (requires matching Traefik entryPoints).
+ingress:
+  enabled: true
+  className: traefik
+  hosts:
+    - host: mail.example.org
+      paths:
+        - path: /
+          pathType: Prefix
+          portName: mgmt
+
+extraEnv:
+  STALWART_PUBLIC_URL: "https://mail.example.org"
+
+ingressRouteTcp:
+  enabled: true
+  proxyProtocol:
+    version: 2
+  routes:
+    - name: smtp
+      entryPoint: smtp
+      port: smtp
+      tlsPassthrough: false
+    - name: submission
+      entryPoint: submission
+      port: submission
+      tlsPassthrough: false
+    - name: smtps
+      entryPoint: smtps
+      port: smtps
+      tlsPassthrough: true
+    - name: imaps
+      entryPoint: imaps
+      port: imaps
+      tlsPassthrough: true
+    - name: sieve
+      entryPoint: sieve
+      port: sieve
+      tlsPassthrough: false
+
+# Restricted Pod Security Standard (optional):
+# containerSecurityContext:
+#   runAsNonRoot: true
+#   allowPrivilegeEscalation: false
+#   readOnlyRootFilesystem: true
+#   capabilities:
+#     drop: [ALL]
+#     add: [NET_BIND_SERVICE]
+#   seccompProfile:
+#     type: RuntimeDefault

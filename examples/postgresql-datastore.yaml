@@ -1,0 +1,16 @@
+# External PostgreSQL DataStore — disable local PVC.
+config:
+  "@type": PostgreSql
+  host: postgres.example.org
+  port: 5432
+  database: stalwart
+  authUsername: stalwart
+  authSecret:
+    "@type": EnvironmentVariable
+    variableName: STALWART_DB_PASSWORD
+
+persistence:
+  enabled: false
+
+extraEnvFromSecret:
+  STALWART_DB_PASSWORD: "replace-me"
