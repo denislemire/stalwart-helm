@@ -11,6 +11,10 @@ metadata:
 spec:
   entryPoints:
     - {{ .entryPoint }}
+  {{- if .tlsPassthrough }}
+  tls:
+    passthrough: true
+  {{- end }}
   routes:
     - match: HostSNI(`*`)
       services:
@@ -20,9 +24,5 @@ spec:
           proxyProtocol:
             version: {{ $.Values.ingressRouteTcp.proxyProtocol.version }}
           {{- end }}
-      {{- if .tlsPassthrough }}
-      tls:
-        passthrough: true
-      {{- end }}
 {{- end }}
 {{- end }}
