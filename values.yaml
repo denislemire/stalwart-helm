@@ -18,7 +18,12 @@ pushShard: ""
 recoveryAdmin:
   enabled: true
   username: admin
+  # Inline password for quick installs. Prefer existingSecret (1Password Connect sync) in GitOps.
   password: "change-me"
+  existingSecret: ""
+  # Keys on existingSecret (default 1Password field labels username / password).
+  usernameKey: username
+  passwordKey: password
 
 recoveryMode:
   enabled: false
